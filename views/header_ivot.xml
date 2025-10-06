@@ -1,0 +1,986 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+  <template id="custom_theme_header" inherit_id="website.layout" name="Custom Theme Header">
+    <xpath expr="//header" position="replace">
+      <style>  [data-name="Mega Menu"] {
+              position: absolute; /* Menü pozisyonunu sabit tut */
+                z-index: 99999 !important;
+              top: 100%; /* Header'ın hemen altına koy */
+              left: 0;
+              width: 100%; /* Menü boyutlarını koru */
+              opacity: 0;
+              visibility: hidden;
+              transform: translateY(-10px);
+              transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+      
+        } [data-name="Mega Menu"].active {
+              opacity: 1;
+              visibility: visible;
+              transform: translateY(0);
+        }
+
+
+        .radius_duzen{
+            border-radius: 20px 20px 0 0 !important;
+        }
+
+        .dropdown-toggle::after,
+        .dropdown-toggle::before {
+        display: none !important;
+        }
+
+        header .navbar-brand, [data-name="Mega Menu"] h4 {
+        color: #000 !important;
+        }
+
+        
+
+
+        .s_mega_menu_odoo_menu {
+        background-color: #f2f2f2 !important;
+        height: 17rem;
+        overflow-y: auto;i
+        }
+
+
+        a.nav-link.px-0 {
+        text-transform: capitalize !important;
+        display: inline-block;
+        margin: 0;
+        padding: 0;
+        }
+
+
+
+
+        @media (max-width: 992px) {
+        #mega_nav {
+        border-radius: 1rem !important;
+        background-color:blue !important;
+        }
+        }
+
+        .kenarlik {
+        border-right: 1px solid #ddd;
+        }
+
+        .row &gt; .col-md-6:last-child {
+        border-right: none !important;
+        }
+
+        font {
+        text-transform: capitalize;
+        } [data-name="Mega Menu"] h4 div {
+        margin-left: 2px;
+        margin-top: 10px;
+        } [data-name="Mega Menu"] h4 {
+        line-height:0.5;
+        }
+
+        font.text-800 {
+        margin-top: 1px !important;
+        text-transform: uppercase !important;
+        font-size: 14px !important;
+        }
+
+
+
+
+        .nav-link.dropdown-toggle span{
+        font-size: 15px !important;
+        color: #343A40 !important;
+        font-weight: bold;
+        }
+
+
+        .nav-link.px-0 span {
+        font-size: 12px !important;
+        color: black !important;
+        margin-bottom: 0 !important;
+        }
+
+
+
+        .dropdown-toggle {
+        border-radius: 5px 5px 0 0 !important;
+        text-transform: uppercase !important;
+        font-weight: 400 !important;
+        font-size: 17px !important;
+        color: #343A40 !important;
+        height:100%;
+        }
+
+        .dropdown-toggle:hover {
+        transform: scale(1); /* %20 büyüt */
+        background-color: #E9ECEF;
+        }
+
+        .dropdown-toggle:hover span {
+
+        color: #03ad66ff !important;
+        }
+
+        .kucukresim img{
+        width: auto !important;
+        height:200px !important;
+
+        }
+
+        .kucukresim {
+        text-align: center;
+        }
+
+        a.nav-link2 {
+        font-size: 14px !important;
+        color: #212529 !important;
+        margin-bottom:4px;
+        font-family: "Roboto Condensed", "Odoo Unicode Support Noto", sans-serif;
+
+        }
+
+        a.nav-link2:hover {
+        color:#03ad66ff !important;
+        text-decoration:none;
+        }
+        .custom-contact-button {
+          display: inline-block;
+          font-size:16px;
+          background-color: #03ad66ff; /* Lacivert arkaplan */
+          color: white !important;; /* Beyaz yazı rengi */
+          padding: 7px 14px; /* İç boşluk */
+          border: 2px solid #029256ff; /* Lacivert kenarlık */
+          border-radius: 50px; /* Köşelerin yumuşatılması */
+          text-decoration: none; /* Alt çizgi olmaması */
+          font-weight: bold; /* Kalın yazı */
+          transition: all 0.3s ease; /* Hover için geçiş efekti */
+        }
+
+        .custom-contact-button:hover {
+            background-color: #029256ff; /* Hover rengi */
+            border-color: #03ad66ff; /* Hover border rengi */
+            color: #fff; /* Hover'da yazı rengi */
+            cursor: pointer; /* El simgesi */
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3); /* Hover gölge efekti */
+          text-decoration:none;
+        }
+        .offcanvas-body{
+          overflow-x: hidden !important;
+        }
+       
+        .offcanvas-body ul li{
+        width: 100%;
+        }
+                                     
+        .offcanvas-body ul li ul li ul li {
+           margin-top:10px; 
+           margin-bottom:10px; 
+        } 
+          .offcanvas-body ul li ul li ul li a{
+            white-space: normal; /* Metni satır sonlarında sarmala */
+            word-wrap: break-word; /* Gerekirse kelimeyi bölerek alt satıra geçir */
+            overflow: visible; /* Taşan alanları göster */
+            width: 100%;
+        }
+       .offcanvas-body ul li ul li ul li::after {
+          content: ""; /* Boş bir içerik tanımlanır */
+          display: block; /* Görünür bir alan oluşturur */
+          width: 100%; /* Genişlik %100 */
+          border-bottom: 1px solid #888; /* Alt kısma kırmızı çizgi ekler */
+        }
+        .bg-light{
+          overflow-x: hidden !important;
+          padding:5px;
+        }
+        /* skeleton css */
+        .skeleton {
+            background: linear-gradient(90deg, #eee 25%, #ddd 50%, #eee 75%);
+            background-size: 400% 100%;
+            animation: skeleton-loading 1.2s infinite;
+            width: 50px;
+            height: 50px;
+            display: block;
+        }
+
+        @keyframes skeleton-loading {
+            0% {
+                background-position: 100% 0;
+            }
+            100% {
+                background-position: -100% 0;
+            }
+        }
+
+        .lazyload {
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+
+
+
+      </style>
+
+      <header id="top" data-anchor="true" data-name="Header" data-extra-items-toggle-aria-label="Extra items button" class="   o_hoverable_dropdown o_header_disappears" style=" ">
+        <div class="container py-3 px-0">
+          <nav id="mega_nav" data-name="Navbar" aria-label="Main" class="navbar navbar-expand-lg navbar-light o_colored_level o_cc o_full_border d-none d-lg-block  py-2 px-3 shadow-sm rounded-pill">
+            <div id="o_main_nav" class="o_main_nav container">
+              <a data-name="Navbar Logo" href="/" class="navbar-brand logo me-4">
+                <span role="img" data-oe-xpath="/data/xpath/a/span[1]" aria-label="Logo of My Website" title="My Website" data-oe-model="website" data-oe-id="1" data-oe-field="logo" data-oe-type="image" data-oe-expression="website.logo"/>
+                <img src="/imsar_header/static/src/img/imsar/imsar.png" class="img img-fluid" width="95" height="40" alt="My Website" loading="lazy"/>
+              </a>
+
+              <div class="d-flex justify-content-center">
+                <ul class="navbar-nav align-items-center gap-1 flex-wrap flex-shrink-0 justify-content-end ps-3">
+                  <li role="presentation" class="nav-item">
+                    <a role="menuitem" href="/" class="nav-link dropdown-toggle  ">
+                      <span data-oe-model="website.menu" data-oe-id="6" data-oe-field="name" data-oe-type="char" data-oe-expression="submenu.name">ANA SAYFA </span>
+                    </a>
+                  </li>
+                </ul>
+                <ul class="navbar-nav align-items-center gap-1 flex-wrap flex-shrink-0 justify-content-end ps-3">
+                  <li role="presentation" class="nav-item">
+                    <a role="menuitem" href="/about-us" class="nav-link dropdown-toggle  ">
+                      <span data-oe-model="website.menu" data-oe-id="6" data-oe-field="name" data-oe-type="char" data-oe-expression="submenu.name">HAKKIMIZDA </span>
+                    </a>
+                  </li>
+                </ul>
+                <ul id="top_menuu" role="menu" class="nav navbar-nav top_menuu o_menu_loading nav-pills m-end-0">
+                  <li role="presentation" class="nav-item dropdown position-static">
+                    <a data-bs-toggle="dropdown" href="#" role="menuitem" class="nav-link dropdown-toggle o_mega_menu_toggle  " data-bs-display="static">
+                      <span data-oe-xpath="/t[1]/li[2]/a[1]/span[1]" data-oe-model="website.menu" data-oe-id="22" data-oe-field="name" data-oe-type="char" data-oe-expression="submenu.name">ÜRÜNLER</span>
+                    </a>
+                    <div data-name="Mega Menu" data-oe-xpath="/t[1]/li[2]/div[1]" class="dropdown-menu o_mega_menu o_no_parent_editor" data-oe-model="website.menu" data-oe-id="22" data-oe-field="mega_menu_content" data-oe-type="html" data-oe-expression="submenu.mega_menu_content">
+                      <section class="s_mega_menu_odoo_menu pt16 o_colored_level o_cc o_cc1" data-tilt-feature="">
+                        <div class="container-fluid">
+                          <div class="row d-flex justify-content-center" data-row-count="9">
+
+                            <div class="col-md-6 o_colored_level  kenarlik  o_grid_item g-col-lg-3 g-height-9 col-lg-3" data-tilt-feature="" style="">
+                              <div class="d-flex align-items-end">
+                                <h4 class="o_default_snippet_text text-uppercase h5 fw-bold mt-0">
+                                  <div>
+                                    <img class="lazyload skeleton" t-att-data-src="'/imsar_header/static/src/img/iconlar/elektrik gurubu.svg'" alt="" />
+                                  </div>
+                                  <br/>
+                                  <font class="text-800">OUTDOOR MALZEMELER</font>
+                                </h4>
+
+                                <a href="/shop/category/periyodik-kontroller-elektrik-grubu-79" class="nav-link px-0" data-name="Menu Item" data-bs-original-title="" title="">
+                                  <span >Tümü &#8594;</span>
+
+                                </a>
+                              </div>
+                              <div class="s_hr text-start pt4 pb16 text-o-color-3" style="--o-border-color: currentColor;" data-name="Separator">
+                                <hr class="w-100 mx-auto" style="border-top: 2px solid rgba(0, 124, 0, 1);"/>
+                              </div>
+                              <nav class="nav flex-column">
+                                <a href="/shop/ayakkab-2" class="nav-link2 px-0" data-name="Menu Item" data-bs-original-title="" title="">
+
+                                  <span class="icerik"> Giyim</span>
+                                </a>
+                                <a href="/shop/elektrik-ic-tesisat-uygunluk-188" class="nav-link2 px-0" data-name="Menu Item" data-bs-original-title="" title="">
+
+                                  <span class="icerik"> Ayakkabı</span>
+                                </a>
+                                <a href="/shop/paratoner-yldrmdan-korunma-sistemleri-periyodik-kontrolleri-139?category=79" class="nav-link2 px-0" data-name="Menu Item" data-bs-original-title="" title="">
+
+                                  <span class="icerik">  Kampçılık</span>
+                                </a>
+                                <a href="/shop/artk-kacak-akm-rolesi-periyodik-kontrolleri-140" class="nav-link2 px-0" data-name="Menu Item" data-bs-original-title="" title="">
+
+                                  <span class="icerik"> Mutfak ve aksesuarlar </span>
+                                </a>
+
+                              </nav>
+                            </div>
+
+                            <div class="col-md-6 o_colored_level  kenarlik  o_grid_item g-col-lg-3 g-height-9 col-lg-3" data-tilt-feature="" style="">
+
+                              <div class="d-flex align-items-end">
+                                <h4 class="o_default_snippet_text text-uppercase h5 fw-bold mt-0">
+                                  <div>
+                                    <img class="lazyload skeleton" t-att-data-src="'/imsar_header/static/src/img/iconlar/makine grubu.svg'" alt="" />
+                                  </div>
+                                  <br/>
+                                  <font class="text-800">TEKNİK MALZEMELER</font>
+                                </h4>
+                                <a href="/shop/category/periyodik-kontroller-makine-grubu-78" class="nav-link px-0" data-name="Menu Item" data-bs-original-title="" title="">
+                                  <span>Tümü &#8594;</span>
+                                </a>
+                              </div>
+
+                              <div class="s_hr text-start pt4 pb16 text-o-color-3" style="--o-border-color: currentColor;" data-name="Separator">
+                                <hr class="w-100 mx-auto" style="border-top: 2px solid rgba(0, 124, 0, 1);"/>
+                              </div>
+                              <nav class="nav flex-column">
+                                <a href="/shop/category/periyodik-kontroller-makine-grubu-kaldrma-iletme-ekipmanlar-81" class="nav-link2 px-0" data-name="Menu Item" data-bs-original-title="" title="">
+
+                                  <span class="icerik"> Dağcılık malzemeleri</span>
+                                </a>
+
+                                <a href="/shop/category/periyodik-kontroller-makine-grubu-basncl-kaplar-82" class="nav-link2 px-0" data-name="Menu Item" data-bs-original-title="" title="">
+
+                                  <span class="icerik"> Kemerler</span>
+                                </a>
+                                <a href="/shop/category/periyodik-kontroller-makine-grubu-makine-tezgahlar-83" class="nav-link2 px-0" data-name="Menu Item" data-bs-original-title="" title="">
+
+                                  <span class="icerik">  Kasklar</span>
+                                </a>
+                                <a href="/shop/category/periyodik-kontroller-makine-grubu-is-makineleri-84" class="nav-link2 px-0" data-name="Menu Item" data-bs-original-title="" title="">
+
+                                  <span class="icerik"> Dinamik ipler</span>
+                                </a>
+                                <a href="/shop/category/periyodik-kontroller-makine-grubu-is-makineleri-84" class="nav-link2 px-0" data-name="Menu Item" data-bs-original-title="" title="">
+
+                                  <span class="icerik"> Emniyet alma aletleri</span>
+                                </a>
+
+                              </nav>
+                            </div>
+
+                            <div class="col-md-6 o_colored_level kenarlik  o_grid_item g-col-lg-3 g-height-9 col-lg-3" data-tilt-feature="" style="">
+                              <div class="d-flex align-items-end">
+                                <h4 class="o_default_snippet_text text-uppercase h5 fw-bold mt-0">
+                                  <div>
+                                    <img class="lazyload skeleton" t-att-data-src="'/imsar_header/static/src/img/iconlar/tesisat grubu.svg'" alt="" />
+                                  </div>
+                                  <br/>
+                                  <font class="text-800">YÜKSEKTE ÇALIŞMA MALZEMELERİ</font>
+                                </h4>
+                                <a href="/shop/category/periyodik-kontroller-tesisat-grubu-yangn-tesisat-97" class="nav-link px-0" data-name="Menu Item" data-bs-original-title="" title="">
+                                  <span>Tümü &#8594;</span>
+                                </a>
+                              </div>
+
+                              <div class="s_hr text-start pt4 pb16 text-o-color-3" style="--o-border-color: currentColor;" data-name="Separator">
+                                <hr class="w-100 mx-auto" style="border-top: 2px solid rgba(0, 124, 0, 1);"/>
+                              </div>
+                              <nav class="nav flex-column">
+                                <a href="/shop/category/periyodik-kontroller-tesisat-grubu-yangn-tesisat-97" class="nav-link2 px-0" data-name="Menu Item" data-bs-original-title="" title="">
+
+                                  <span class="icerik"> İpler</span>
+                                </a>
+                                <a href="/shop/yangn-pompalar-motor-performans-tesatleri-periyodik-kontrolleri-146" class="nav-link2 px-0" data-name="Menu Item" data-bs-original-title="" title="">
+
+                                  <span class="icerik"> Kasklar</span>
+                                </a>
+                                <a href="/shop/pompa-istasyon-dairesi-periyodik-kontrolleri-147" class="nav-link2 px-0" data-name="Menu Item" data-bs-original-title="" title="">
+
+                                  <span class="icerik"> Kemerler</span>
+                                </a>
+                                <a href="/shop/su-deposu-periyodik-kontrolleri-148" class="nav-link2 px-0" data-name="Menu Item" data-bs-original-title="" title="">
+
+                                  <span class="icerik"> İniş ve tırmanış aletleri</span>
+                                </a>
+                                <a href="/shop/pompa-istasyon-dairesi-periyodik-kontrolleri-147" class="nav-link2 px-0" data-name="Menu Item" data-bs-original-title="" title="">
+
+                                  <span class="icerik"> Bağlantı malzemeleri</span>
+                                </a>
+                              </nav>
+                            </div>
+
+                            <div class="col-md-6 o_colored_level  kenarlik o_grid_item g-col-lg-3 g-height-9 col-lg-3" data-tilt-feature="" style="">
+
+                              <div class="d-flex align-items-end">
+                                <h4 class="o_default_snippet_text text-uppercase h5 fw-bold mt-0">
+                                  <div>
+                                    <img class="lazyload skeleton" t-att-data-src="'/imsar_header/static/src/img/iconlar/havalandırma tesisatı.svg'" alt="" />
+                                  </div>
+                                  <br/>
+                                  <font class="text-800">ARAMA VE KURTARMA EKİPMANLARI</font>
+                                </h4>
+                                <a href="/shop/category/periyodik-kontroller-tesisat-grubu-havalandrma-tesisat-98" class="nav-link px-0" data-name="Menu Item" data-bs-original-title="" title="">
+                                  <span>Tümü &#8594;</span>
+                                </a>
+                              </div>
+
+                              <div class="s_hr text-start pt4 pb16 text-o-color-3" style="--o-border-color: currentColor;" data-name="Separator">
+                                <hr class="w-100 mx-auto" style="border-top: 2px solid rgba(0, 124, 0, 1);"/>
+                              </div>
+                              <nav class="nav flex-column">
+                                <a href="#" class="nav-link2 px-0" data-name="Menu Item" data-bs-original-title="" title="">
+
+                                  <span class="icerik"> kırıcı-delici</span>
+                                </a>
+                                <a href="#" class="nav-link2 px-0" data-name="Menu Item" data-bs-original-title="" title="">
+
+                                  <span class="icerik">  Kesme-ayirma</span>
+                                </a>
+                                <a href="#" class="nav-link2 px-0" data-name="Menu Item" data-bs-original-title="" title="">
+
+                                  <span class="icerik">  KKD'ler</span>
+                                </a>
+                                <a href="#" class="nav-link2 px-0" data-name="Menu Item" data-bs-original-title="" title="">
+
+                                  <span class="icerik">  Ayakkabılar</span>
+                                </a>
+
+                              </nav>
+                            </div>
+                          </div>
+                        </div>
+
+                      </section>
+                    </div>
+                  </li>
+
+                  <li role="presentation" class="nav-item dropdown position-static">
+                    <a data-bs-toggle="dropdown" href="#" role="menuitem" class="nav-link dropdown-toggle o_mega_menu_toggle  " data-bs-display="static">
+                      <span data-oe-xpath="/t[1]/li[2]/a[1]/span[1]" data-oe-model="website.menu" data-oe-id="9" data-oe-field="name" data-oe-type="char" data-oe-expression="submenu.name">HİZMETLER</span>
+                    </a>
+                    <div data-name="Mega Menu" data-oe-xpath="/t[1]/li[2]/div[1]" class="dropdown-menu o_mega_menu o_no_parent_editor" data-oe-model="website.menu" data-oe-id="9" data-oe-field="mega_menu_content" data-oe-type="html" data-oe-expression="submenu.mega_menu_content">
+                      <section class="s_mega_menu_odoo_menu pt16 o_colored_level o_cc o_cc1" data-tilt-feature="">
+                        <div class="container-fluid">
+                          <div class="row d-flex justify-content-center" data-row-count="9">
+
+                            <div class="col-md-6 o_colored_level kenarlik  o_grid_item g-col-lg-6 g-height-9 col-lg-6" data-tilt-feature="" style="">
+                              <div class="d-flex align-items-end">
+                                <h4 class="o_default_snippet_text text-uppercase h5 fw-bold mt-0">
+                                  <div class="col-6">
+                                    <img class="lazyload skeleton" t-att-data-src="'/imsar_header/static/src/img/iconlar/kimyasal etkenler.svg'" alt="" />
+                                  </div>
+                                  <br/>
+                                  <font class="text-800">HİZMETLER</font>
+                                </h4>
+                                <a href="#" class="nav-link px-0" data-name="Menu Item" data-bs-original-title="" title="">
+
+                                  <span>Tümü &#8594;</span>
+                                </a>
+                              </div>
+                              <div class="s_hr text-start pt4 pb16 text-o-color-3" style="--o-border-color: currentColor;" data-name="Separator">
+                                <hr class="w-100 mx-auto" style="border-top: 2px solid rgba(0, 124, 0, 1);"/>
+                              </div>
+                              <div class="row">
+                                <div class="col-md-6">
+                                  <nav class="nav flex-column">
+                                    <a href="#" class="nav-link2 px-0" data-name="Menu Item" data-bs-original-title="" title="" aria-describedby="popover654448">
+
+                                      <span class="icerik">  YÜKSEKTE ÇALIŞMA EĞİTİMİ</span>
+                                    </a>
+                                    <a href="#" class="nav-link2 px-0" data-name="Menu Item" data-bs-original-title="" title="">
+
+                                      <span class="icerik">  İPLE ERİŞİM HİZMETLERİ</span>
+                                    </a>
+                                    <a href="#" class="nav-link2 px-0" data-name="Menu Item" data-bs-original-title="" title="">
+
+                                      <span class="icerik">  GÜVENLİK AĞI KURULUM-AKTARMA-SÖKÜM</span>
+                                    </a>
+                                    <a href="#" class="nav-link2 px-0" data-name="Menu Item" data-bs-original-title="" title="">
+
+                                      <span class="icerik">  BAKIM-ONARIM İŞLERİ</span>
+                                    </a>
+
+                                  </nav>
+                                </div>
+                                <div class="col-md-6">
+                                  <nav class="nav flex-column">
+                                    <a href="#" class="nav-link2 px-0" data-name="Menu Item" data-bs-original-title="" title="">
+                                      <span class="icerik">  DIŞ CEPHE TEMİZLİK İŞLERİ</span>
+                                    </a>
+                                    <a href="#" class="nav-link2 px-0" data-name="Menu Item" data-bs-original-title="" title="" aria-describedby="popover654448">
+                                      <span class="icerik">  DİKEY YAŞAM HATLARI</span>
+                                    </a>
+                                    <a href="#" class="nav-link2 px-0" data-name="Menu Item" data-bs-original-title="" title="">
+                                      <span class="icerik">  DIŞ CEPHE AYDINLATMA VE LED MONTAJI</span>
+                                    </a>
+                                    <a href="#" class="nav-link2 px-0" data-name="Menu Item" data-bs-original-title="" title="">
+                                      <span class="icerik">   YATAY YAŞAM HATLARI</span>
+                                    </a>
+
+
+                                  </nav>
+                                </div>
+                              </div>
+                            </div>
+
+                            <div class="col-md-6 o_colored_level kenarlik  o_grid_item g-col-lg-6 g-height-9 col-lg-6" data-tilt-feature="" style="">
+                              <div class="d-flex align-items-end">
+                                <h4 class="o_default_snippet_text text-uppercase h5 fw-bold mt-0">
+                                  <div class="col-6">
+                                    <img class="lazyload skeleton" t-att-data-src="'/imsar_header/static/src/img/iconlar/fiziksel etkenler.svg'" alt="" />
+                                  </div>
+                                  <br/>
+                                  <font class="text-800">Eğitimler</font>
+                                </h4>
+                                <a href="#" class="nav-link px-0" data-name="Menu Item" data-bs-original-title="" title="">
+                                  <span>Tümü &#8594;</span>
+
+                                </a>
+                              </div>
+                              <div class="s_hr text-start pt4 pb16 text-o-color-3" style="--o-border-color: currentColor;" data-name="Separator">
+                                <hr class="w-100 mx-auto" style="border-top: 2px solid rgba(0, 124, 0, 1);"/>
+                              </div>
+                              <div class="row">
+                                <div class="col-md-6">
+                                  <nav class="nav flex-column">
+                                    <a href="#" class="nav-link2 px-0" data-name="Menu Item" data-bs-original-title="" title="" aria-describedby="popover654448">
+                                      <span class="icerik">İple Erişim </span>
+                                    </a>
+                                    <a href="#" class="nav-link2 px-0" data-name="Menu Item" data-bs-original-title="" title="">
+                                      <span class="icerik"> Yüksekte Çalışma </span>
+                                    </a>
+
+                                    <a href="#" class="nav-link2 px-0" data-name="Menu Item" data-bs-original-title="" title="">
+                                      <span class="icerik">  Kapalı ve Kısıtlı Alanda Çalışma</span>
+                                    </a>
+
+                                    <a href="#" class="nav-link2 px-0" data-name="Menu Item" data-bs-original-title="" title="">
+                                      <span class="icerik"></span>
+                                    </a>
+
+
+                                  </nav>
+                                </div>
+                                <div class="col-md-6">
+                                  <nav class="nav flex-column">
+                                    <a href="#" class="nav-link2 px-0" data-name="Menu Item" data-bs-original-title="" title="" aria-describedby="popover654448">
+                                      <span class="icerik">Arama ve Kurtarma</span>
+                                    </a>
+                                    <a href="#" class="nav-link2 px-0" data-name="Menu Item" data-bs-original-title="" title="">
+                                      <span class="icerik">Yangın</span>
+                                    </a>
+                                    <a href="#" class="nav-link2 px-0" data-name="Menu Item" data-bs-original-title="" title="">
+                                      <span class="icerik"></span>
+                                    </a>
+                                    <a href="#" class="nav-link2 px-0" data-name="Menu Item" data-bs-original-title="" title="">
+                                      <span class="icerik"></span>
+                                    </a>
+
+
+                                  </nav>
+                                </div>
+                              </div>
+                            </div>
+
+
+                          </div>
+                        </div>
+                      </section>
+                    </div>
+                  </li>
+                </ul>
+                <ul class="navbar-nav align-items-center gap-1 flex-wrap flex-shrink-0 justify-content-end">
+                  <li role="presentation" class="nav-item">
+                    <a role="menuitem" href="/gallery" class="nav-link dropdown-toggle  ">
+                      <span data-oe-model="website.menu" data-oe-id="6" data-oe-field="name" data-oe-type="char" data-oe-expression="submenu.name">GALERİ </span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+              
+              <ul class="navbar-nav align-items-center gap-1 flex-wrap flex-shrink-0 justify-content-end ps-3">
+                <li role="presentation" class="nav-item">
+                  <a role="menuitem" href="/contactus" class="custom-contact-button">
+                    <span data-oe-model="website.menu" data-oe-id="6" data-oe-field="name" data-oe-type="char" data-oe-expression="submenu.name">İletişim </span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </nav>
+
+          <nav data-name="Navbar" aria-label="Mobile" class="navbar navbar-light o_colored_level o_cc o_header_mobile d-block d-lg-none shadow-sm px-0 o_full_border mx-1 rounded-pill">
+            <div class="o_main_nav container flex-wrap justify-content-between pe-2 ps-2">
+              <a data-name="Navbar Logo" href="/" class="navbar-brand logo">
+                <img src="/imsar_header/static/src/img/imsar.png" class="img img-fluid" width="95" height="40" alt="My Website" loading="lazy"/>
+              </a>
+              <div class="nav-item text-end ms-3 ps-3 ">
+                <a href="/contactus" class="btn btn-primary" data-bs-target="#menu5" aria-expanded="false">
+                        Bize Ulaşın
+                </a>
+              </div>
+              <ul class="o_header_mobile_buttons_wrap navbar-nav flex-row align-items-center gap-2 mb-0">
+                <li>
+                  <button class="nav-link btn me-auto p-2 o_not_editable" type="button" data-bs-toggle="offcanvas" data-bs-target="#top_menu_collapse_mobile" aria-controls="top_menu_collapse_mobile" aria-expanded="false" aria-label="Geçiş navigasyonu">
+                    <span class="navbar-toggler-icon "></span>
+                  </button>
+                </li>
+              </ul>
+              <div id="top_menu_collapse_mobile" class="offcanvas offcanvas-end o_navbar_mobile">
+                <div class="offcanvas-header justify-content-end">
+                  <button type="button" class="nav-link btn-close" data-bs-dismiss="offcanvas" aria-label="Kapat"></button>
+                </div>
+                <div class="offcanvas-body d-flex flex-column h-100 w-100">
+                  <ul role="menu" class="nav navbar-nav text-start " id="accordionExample">
+                    <li class="nav-item dropdown">
+                      <div class="nav-link dropdown-toggle p-0" data-bs-toggle="collapse" data-bs-target="#menu1" aria-expanded="false">
+                        <div class="btn btn-outline-secondary w-100 d-flex justify-content-between">
+                          <div>HAKKIMIZDA</div>
+                          <div>&#9660;</div>
+                        </div>
+                        <div class="collapse bg-light rounded-3" id="menu1" data-bs-parent="#accordionExample">
+                          <ul class="nav flex-column align-items-start mx-3" id="accordionExample1">
+                            <li>
+                              <div class="nav-link dropdown-toggle " data-bs-toggle="collapse" data-bs-target="#menu1-1" aria-expanded="false">ŞİRKET PROFİLİ</div>
+                              <div class="collapse" id="menu1-1" data-bs-parent="#accordionExample1">
+                                <ul class="nav flex-column align-items-start mx-3 w-100">
+                                  <li>
+                                    <a href="/akreditasyon" class="nav-link text-start">Akreditasyon</a>
+                                  </li>
+                                  <li>
+                                    <a href="/hakkmzda" class="nav-link text-start">Hakkımızda</a>
+                                  </li>
+                                  <li>
+                                    <a href="/ilke-ve-degerlerimiz" class="nav-link text-start">İlke ve Değerlerimiz</a>
+                                  </li>
+                                  <li>
+                                    <a href="/ekibimiz" class="nav-link text-start">Ekibimiz</a>
+                                  </li>
+                                </ul>
+                              </div>
+                            </li>
+                            <li>
+                              <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#menu1-2" aria-expanded="false">KURUMSAL BİLGİLER</a>
+                              <div class="collapse " id="menu1-2" data-bs-parent="#accordionExample1">
+                                <ul class="nav flex-column align-items-start mx-3">
+                                  <li>
+                                    <a href="/hesap-numaralari-1" class="nav-link">Hesap Numaraları</a>
+                                  </li>
+                                  <li>
+                                    <a href="/insan-kaynaklar" class="nav-link">İnsan Kaynakları</a>
+                                  </li>
+                                  <li>
+                                    <a href="/kvkk-metni" class="nav-link">KVKK Metni</a>
+                                  </li>
+                                  <li>
+                                    <a href="/sirket-kunyesi" class="nav-link">Şirket Künyesi</a>
+                                  </li>
+                                </ul>
+                              </div>
+                            </li>
+                            <li>
+                              <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#menu1-3" aria-expanded="false">DÖKÜMANTASYON</a>
+                              <div class="collapse " id="menu1-3" data-bs-parent="#accordionExample1">
+                                <ul class="nav flex-column align-items-start mx-3">
+                                  <li>
+                                    <a href="/sikayet-oneri-itiraz" class="nav-link">Şikayet-Öneri-İtiraz</a>
+                                  </li>
+                                  <li>
+                                    <a href="/muayene-on-hazrlk-bilgi-formu" class="nav-link">Muayene Ön Hazırlık Bilgi Formu</a>
+                                  </li>
+                                  <li>
+                                    <a href="/musteri-hizmet-proseduru" class="nav-link">Müşteri Hizmet Prosedürü</a>
+                                  </li>
+                                  <li>
+                                    <a href="/tarafsizlik-ve-gizlilik-tahutnamesi" class="nav-link">Tarafsızlık ve Gizlilik Taahhütname</a>
+                                  </li>
+                                </ul>
+                              </div>
+                            </li>
+                            <li>
+                              <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#menu1-4" aria-expanded="false">MEDYA</a>
+                              <div class="collapse " id="menu1-4" data-bs-parent="#accordionExample1">
+                                <ul class="nav flex-column align-items-start mx-3">
+                                  <li>
+                                    <a href="/tanitim-katalogu" class="nav-link">Tanıtım Kataloğu</a>
+                                  </li>
+                                  <li>
+                                    <a href="/blog/uzman-gorusleri-4" class="nav-link">Uzman Görüşleri</a>
+                                  </li>
+                                  <li>
+                                    <a href="/blog/sektorel-haberler-6" class="nav-link">Sektörel Haberler</a>
+                                  </li>
+                                  <li>
+                                    <a href="/foto-galeri" class="nav-link">Foto Galeri</a>
+                                  </li>
+                                </ul>
+                              </div>
+                            </li>
+                          </ul>
+                        </div>
+                      </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                      <div class="nav-link dropdown-toggle p-0" data-bs-toggle="collapse" data-bs-target="#menu2" aria-expanded="false">
+                        <div class="btn btn-outline-secondary w-100 d-flex justify-content-between">
+                          <div>PERİYODİK KONTROLLER</div>
+                          <div>&#9660;</div>
+                        </div>
+                        <div class="collapse bg-light rounded-3" id="menu2" data-bs-parent="#accordionExample">
+                          <ul class="nav flex-column align-items-start mx-3" id="accordionExample2">
+                            <li>
+                              <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#menu2-1" aria-expanded="false">ELEKTRİK GRUBU</a>
+                              <div class="collapse " id="menu2-1" data-bs-parent="#accordionExample2">
+                                <ul class="nav flex-column align-items-start mx-3">
+                                  <li>
+                                    <a href="/shop/topraklama-olcumu-periyodik-137" class="nav-link">Topraklama Ölçümleri</a>
+                                  </li>
+                                  <li>
+                                    <a href="/shop/elektrik-ic-tesisat-uygunluk-188" class="nav-link">Elektrik İç Tesisat Uygunluk</a>
+                                  </li>
+                                  <li>
+                                    <a href="/shop/paratoner-yldrmdan-korunma-sistemleri-periyodik-kontrolleri-139?category=79" class="nav-link">Paratoner Yıldırımdan Korunma</a>
+                                  </li>
+                                  <li>
+                                    <a href="/shop/artk-kacak-akm-rolesi-periyodik-kontrolleri-140" class="nav-link">Kaçak Artık Akım Rolesi</a>
+                                  </li>
+                                  <li>
+                                    <a href="/shop/category/periyodik-kontroller-elektrik-grubu-79" class="nav-link">Tüm Elektrik Grubu</a>
+                                  </li>
+                                </ul>
+                              </div>
+                            </li>
+                            <li>
+                              <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#menu2-2" aria-expanded="false">MAKİNE GRUBU</a>
+                              <div class="collapse " id="menu2-2" data-bs-parent="#accordionExample2">
+                                <ul class="nav flex-column align-items-start mx-3">
+                                  <li>
+                                    <a href="/shop/category/periyodik-kontroller-makine-grubu-kaldrma-iletme-ekipmanlar-81" class="nav-link">Kaldırma İletme Ekipmanları</a>
+                                  </li>
+                                  <li>
+                                    <a href="/shop/category/periyodik-kontroller-makine-grubu-basncl-kaplar-82" class="nav-link">Basınçlı Kaplar</a>
+                                  </li>
+                                  <li>
+                                    <a href="/shop/category/periyodik-kontroller-makine-grubu-makine-tezgahlar-83" class="nav-link">Makine Tezgahları</a>
+                                  </li>
+                                  <li>
+                                    <a href="/shop/category/periyodik-kontroller-makine-grubu-is-makineleri-84" class="nav-link">İş Makineleri</a>
+                                  </li>
+                                  <li>
+                                    <a href="/shop/category/periyodik-kontroller-makine-grubu-78" class="nav-link">Tüm Makine Grubu</a>
+                                  </li>
+                                </ul>
+                              </div>
+                            </li>
+                            <li>
+                              <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#menu2-3" aria-expanded="false">YANGIN TESİSATI</a>
+                              <div class="collapse " id="menu2-3" data-bs-parent="#accordionExample2">
+                                <ul class="nav flex-column align-items-start mx-3">
+                                  <li>
+                                    <a href="/shop/category/periyodik-kontroller-tesisat-grubu-yangn-tesisat-97" class="nav-link">Yangın Tesisatı</a>
+                                  </li>
+                                  <li>
+                                    <a href="/shop/yangn-pompalar-motor-performans-tesatleri-periyodik-kontrolleri-146" class="nav-link">Motor Performans Testi</a>
+                                  </li>
+                                  <li>
+                                    <a href="/shop/pompa-istasyon-dairesi-periyodik-kontrolleri-147" class="nav-link">Pompa İstasyon Dairesi</a>
+                                  </li>
+                                  <li>
+                                    <a href="/shop/su-deposu-periyodik-kontrolleri-148" class="nav-link">Su Deposu</a>
+                                  </li>
+                                  <li>
+                                    <a href="/shop/category/periyodik-kontroller-tesisat-grubu-yangn-tesisat-97" class="nav-link">Tüm Yangın Tesisatı</a>
+                                  </li>
+                                </ul>
+                              </div>
+                            </li>
+                            <li>
+                              <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#menu2-4" aria-expanded="false">HAVALANDIRMA TESİSATI</a>
+                              <div class="collapse " id="menu2-4" data-bs-parent="#accordionExample2">
+                                <ul class="nav flex-column align-items-start mx-3">
+                                  <li>
+                                    <a href="/shop/category/periyodik-kontroller-tesisat-grubu-yangn-tesisat-97" class="nav-link">Kaçış Yolu Basınçlandırma</a>
+                                  </li>
+                                  <li>
+                                    <a href="/shop/yangn-pompalar-motor-performans-tesatleri-periyodik-kontrolleri-146" class="nav-link">Motor Verim Testi</a>
+                                  </li>
+                                  <li>
+                                    <a href="/shop/pompa-istasyon-dairesi-periyodik-kontrolleri-147" class="nav-link">Çevrim Sayısı</a>
+                                  </li>
+                                  <li>
+                                    <a href="/shop/su-deposu-periyodik-kontrolleri-148" class="nav-link">Sistem Gereklilikleri</a>
+                                  </li>
+                                  <li>
+                                    <a href="/shop/category/periyodik-kontroller-tesisat-grubu-havalandrma-tesisat-98" class="nav-link">Tüm Havalandırma Tesisatı</a>
+                                  </li>
+                                </ul>
+                              </div>
+                            </li>
+                          </ul>
+                        </div>
+                      </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                      <div class="nav-link dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#menu3" aria-expanded="false">
+                        <div class="btn btn-outline-secondary w-100 d-flex justify-content-between">
+                          <div>ÜRÜNLERİMİZ</div>
+                          <div>&#9660;</div>
+                        </div>
+                        <div class="collapse bg-light rounded-3" id="menu3" data-bs-parent="#accordionExample">
+                          <ul class="nav flex-column align-items-start mx-3" id="accordionExample3">
+                            <li>
+                              <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#menu3-1" aria-expanded="false">KİMYASAL ETKENLER</a>
+                              <div class="collapse" id="menu3-1" data-bs-parent="#accordionExample3">
+                                <ul class="nav flex-column align-items-start mx-3">
+                                  <li>
+                                    <a href="/shop/toplam-toz-numune-alma-ve-analiz-97" class="nav-link">Toplam Toz Numune Alma ve Analiz</a>
+                                  </li>
+                                  <li>
+                                    <a href="/shop/solunabilir-toz-numune-alma-ve-analiz-98" class="nav-link">Solunabilir Toz Numune Alma ve Analiz</a>
+                                  </li>
+                                  <li>
+                                    <a href="/shop/gaz-ve-buhar-konsantrasyon-olcumu-99" class="nav-link">Gaz ve Buhar Konsantrasyon Ölçümü</a>
+                                  </li>
+                                  <li>
+                                    <a href="/shop/ucucu-organik-bilesik-voc-numune-alma-ve-analiz-100" class="nav-link">VOC Numune Alma ve Analiz</a>
+                                  </li>
+                                  <!-- <li>
+                                    <a href="/shop/kisisel-gaz-maruziyeti-olcumu-102" class="nav-link">Kişisel Gaz Maruziyeti Ölçümü</a>
+                                  </li>
+                                  <li>
+                                    <a href="/shop/agr-metal-numune-alma-ve-analiz-101" class="nav-link">Ağır Metal Numune Alma Ve Analiz</a>
+                                  </li>
+                                  <li>
+                                    <a href="#" class="nav-link">Yağ Buharı Analizi</a>
+                                  </li>
+                                  <li>
+                                    <a href="/shop/asit-konsantrasyon-olcumu-103" class="nav-link">Asit Konsantrasyon Ölçümü</a>
+                                  </li> -->
+                                  <li>
+                                    <a href="/shop/category/is-hijyeni-laboratuvar-kimyasal-etkenler-101" class="nav-link">Tüm Kimyasal Etkenler</a>
+                                  </li>
+                                </ul>
+                              </div>
+                            </li>
+                            <li>
+                              <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#menu3-2" aria-expanded="false">FİZİKSEL ETKENLER</a>
+                              <div class="collapse " id="menu3-2" data-bs-parent="#accordionExample3">
+                                <ul class="nav flex-column align-items-start mx-3">
+                                  <li>
+                                    <a href="/shop/aydnlatma-olcumu-92" class="nav-link">Aydınlatma Ölçümü</a>
+                                  </li>
+                                  <li>
+                                    <a href="/shop/kisisel-gurultu-maruziyeti-olcumu-93" class="nav-link">Kişisel Gürültü Maruziyeti Ölçümü</a>
+                                  </li>
+                                  <li>
+                                    <a href="/shop/ortam-gurultu-olcumu-94" class="nav-link">Ortam Gürültü Ölçümü</a>
+                                  </li>
+                                  <li>
+                                    <a href="/shop/termal-konfor-olcumu-95" class="nav-link">Termal Konfor Ölçümü</a>
+                                  </li>
+                                  <!-- <li>
+                                    <a href="#" class="nav-link">Tüm Vucut Titrşim Maruziyeti Ölçümü</a>
+                                  </li>
+                                  <li>
+                                    <a href="/shop/el-kol-tum-vucut-titresim-maruziyeti-olcumu-96" class="nav-link">El Kol Titrşim Maruziyeti Ölçümü</a>
+                                  </li>
+                                  <li>
+                                    <a href="#" class="nav-link">⁠Ölçümlerin Haritalandırılması</a>
+                                  </li>
+                                  <li>
+                                    <a href="/shop/elektromanyetik-alan-maruziyet-olcumu-159" class="nav-link">Elektromanyetik Alan Ölçümü</a>
+                                  </li>
+                                  -->
+                                  <li>
+                                    <a href="/shop/category/is-hijyeni-laboratuvar-fiziksel-etkenler-100" class="nav-link">Tüm Fiziksel Etkenler</a>
+                                  </li>
+                                </ul>
+                              </div>
+                            </li>
+                          </ul>
+                        </div>
+                      </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                      <div class="nav-link dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#menu4" aria-expanded="false">
+                        <div class="btn btn-outline-secondary w-100 d-flex justify-content-between">
+                          <div>Galeri</div>
+                          <div>&#9660;</div>
+                        </div>
+                        <div class="collapse bg-light rounded-3" id="menu4" data-bs-parent="#accordionExample">
+
+                          <ul class="nav flex-column align-items-start mx-3" id="accordionExample4">
+                            <li>
+                              <div class="collapse show" id="menu4-1" data-bs-parent="#accordionExample4">
+                                <ul class="nav flex-column align-items-start mx-3">
+                                  <li>
+                                    <a href="/shop/category/muhendislik-hizmetleri-patlamadan-korunma-dokumantasyonu-115?search=patlama&amp;order=name+asc" class="nav-link">Patlamadan Korunma Dökümantasyonu</a>
+                                  </li>
+                                  <li>
+                                    <a href="/shop/category/muhendislik-hizmetleri-statik-analiz-116" class="nav-link">Statik Analiz</a>
+                                  </li>
+                                  <li>
+                                    <a href="/shop/yangn-tesisat-proje-degerlendirme-207" class="nav-link">Yangın Tesisatı Proje</a>
+                                  </li>
+                                  <li>
+                                    <a href="/shop/havalandrma-tesisat-proje-degerlendirme-208" class="nav-link">Havalandırma Tesisatı Proje</a>
+                                  </li>
+                                  <!-- <li>
+                                    <a href="/shop/alglama-alarm-sistemleri-proje-degerlendirme-209" class="nav-link">Algılama Alarm Sistemleriz</a>
+                                  </li>
+                                  <li>
+                                    <a href="/shop/category/elektrik-tesisat-proje-degerlendirme-210" class="nav-link">Elektrik Tesisatı Proje</a>
+                                  </li>
+                                  <li>
+                                    <a href="/shop/paratoner-tesisat-proje-degerlendirme-211" class="nav-link">Paratoner Tesisatı Proje</a>
+                                  </li>
+                                  <li>
+                                    <a href="/shop/tesisat-grubu-proje-degerlendirme-213" class="nav-link">Tesisat Grubu Proje</a>
+                                  </li> -->
+                                  <li>
+                                    <a href="/shop/category/muhendislik-hizmetleri-77" class="nav-link">Tüm Mühendislik Hizmetleri</a>
+                                  </li>
+                                </ul>
+                              </div>
+                              <a href="#" class="nav-link dropdown-toggle" style="visibility:hidden;" data-bs-toggle="collapse" data-bs-target="#menu4-1" aria-expanded="false">MÜHENDİSLİK HİZMETLERİ</a>
+                            </li>
+                          </ul>
+                        </div>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </nav>
+
+        </div>
+      </header>
+
+      <script>
+document.addEventListener('DOMContentLoaded', function () {
+  // Lazyload
+  const images = document.querySelectorAll(".lazyload");
+  images.forEach(img =&gt; {
+    const tempImage = new Image();
+    tempImage.src = img.getAttribute("data-src");
+
+    tempImage.onload = function () {
+      img.src = tempImage.src;
+      img.classList.remove("skeleton");
+      img.style.opacity = "1";
+    };
+
+    tempImage.onerror = function () {
+      console.error("Resim yüklenemedi: ", tempImage.src);
+    };
+  });
+
+  // Mobil menü tıklama
+  document.getElementById('top_menu_collapse_mobile').addEventListener('click', function(event) {
+    if (event.target.tagName.toLowerCase() === 'a') {
+      window.location.href = event.target.href;
+    }
+  });
+
+  // Mega Menü
+  const megaMenus = document.querySelectorAll('[data-name="Mega Menu"]');
+  const Navbar = document.querySelector('#mega_nav');
+  const topMenu = document.querySelector('#top_menuu');
+
+  megaMenus.forEach((menu) =&gt; {
+    const dropdownToggle = menu.closest('.dropdown')?.querySelector('[data-bs-toggle="dropdown"]');
+
+    if (dropdownToggle) {
+      const showMenu = () =&gt; {
+        menu.classList.add('active');
+        Navbar.classList.add('radius_duzen');
+      };
+
+      const hideMenu = () =&gt; {
+          if (!menu.matches(':hover') &amp;&amp; !topMenu.matches(':hover')) {
+            menu.classList.remove('active');
+            Navbar.classList.remove('radius_duzen');
+          }
+      };
+
+      topMenu.addEventListener('mouseover', showMenu);
+      topMenu.addEventListener('mouseout', hideMenu);
+      menu.addEventListener('mouseover', showMenu);
+      menu.addEventListener('mouseout', hideMenu);
+    }
+  });
+});
+      </script>
+
+    </xpath>
+  </template>
+</odoo>

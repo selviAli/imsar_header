@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_imsar_header_imsar_header,imsar_header.imsar_header,model_imsar_header_imsar_header,base.group_user,1,1,1,1
